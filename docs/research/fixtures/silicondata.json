@@ -1,0 +1,433 @@
+{
+ "_note": "Scraped 2026-12-07 from server-rendered HTML of https://www.silicondata.com (no official public API; official API is a paid institutional license). spot_indices: extracted from Next.js RSC payload (self.__next_f) on /products/silicon-index/<gpu>; 'points' is a 30-day daily series on the live page, trimmed here. forward_curves: parsed from the sr-only <table> on /products/forward-curve?gpu=<gpu> (neocloud, 0-6 months only).",
+ "spot_indices": {
+  "h100-neo": {
+   "key": "h100-neo",
+   "group": "gpu",
+   "title": "H100(SDH100RT)",
+   "name": "H100 rental price trend",
+   "subtitle": "Daily readings of ticker SDH100RT \u2014 Silicon Data's benchmark for H100 GPU hourly rental prices.",
+   "blurbTitle": "Rental price trends of H100",
+   "unit": "USD / GPU-hour",
+   "value": "$$3.18",
+   "rawValue": "3.18",
+   "change": "6.0% (7D)",
+   "changePct": "6.0%",
+   "window": "7D",
+   "trend": "up",
+   "asOf": "As of Dec 7, 2026",
+   "points": [
+    {
+     "date": "2026-12-01",
+     "price": 3.1
+    },
+    {
+     "date": "2026-12-02",
+     "price": 3.12
+    },
+    {
+     "date": "2026-12-03",
+     "price": 3.21
+    },
+    {
+     "date": "2026-12-04",
+     "price": 3.19
+    },
+    {
+     "date": "2026-12-05",
+     "price": 3.18
+    },
+    {
+     "date": "2026-12-06",
+     "price": 3.19
+    },
+    {
+     "date": "2026-12-07",
+     "price": 3.18
+    }
+   ],
+   "href": "/products/silicon-index/h100",
+   "caption": "H100 rental price trend (SDH100RT), neo-cloud segment, 7-day view. Source: Silicon Data, updated Dec 7, 2026.",
+   "chartSrc": "https://portal.silicondata.com/gpu-index-chart?standalone=true&gpu=h100&mainTab=neo-cloud",
+   "_points_trimmed_to_last": 7
+  },
+  "h100-hs": {
+   "key": "h100-hs",
+   "group": "gpu",
+   "title": "H100-hyperscaler",
+   "name": "H100 hyperscaler rental price trend",
+   "subtitle": "Daily readings of the H100 hyperscaler segment \u2014 Silicon Data's benchmark for H100 GPU hourly rental prices.",
+   "blurbTitle": "Rental price trends of H100",
+   "unit": "USD / GPU-hour",
+   "value": "$$7.02",
+   "rawValue": "7.02",
+   "change": "1.4% (7D)",
+   "changePct": "1.4%",
+   "window": "7D",
+   "trend": "down",
+   "asOf": "As of Dec 7, 2026",
+   "points": [
+    {
+     "date": "2026-12-01",
+     "price": 7.05
+    },
+    {
+     "date": "2026-12-02",
+     "price": 7.04
+    },
+    {
+     "date": "2026-12-03",
+     "price": 7.04
+    },
+    {
+     "date": "2026-12-04",
+     "price": 7.04
+    },
+    {
+     "date": "2026-12-05",
+     "price": 7.04
+    },
+    {
+     "date": "2026-12-06",
+     "price": 7.04
+    },
+    {
+     "date": "2026-12-07",
+     "price": 7.02
+    }
+   ],
+   "href": "/products/silicon-index/h100?segment=hyperscaler",
+   "caption": "H100 hyperscaler rental price trend, hyperscaler segment, 7-day view. Source: Silicon Data, updated Dec 7, 2026.",
+   "chartSrc": "https://portal.silicondata.com/gpu-index-chart?standalone=true&gpu=h100&mainTab=hyperscaler",
+   "_points_trimmed_to_last": 7
+  },
+  "h200-neo": {
+   "key": "h200-neo",
+   "group": "gpu",
+   "title": "H200",
+   "name": "H200 rental price trend",
+   "subtitle": "Daily readings \u2014 Silicon Data's benchmark for H200 GPU hourly rental prices.",
+   "blurbTitle": "Rental price trends of H200",
+   "unit": "USD / GPU-hour",
+   "value": "$$3.66",
+   "rawValue": "3.66",
+   "change": "3.1% (7D)",
+   "changePct": "3.1%",
+   "window": "7D",
+   "trend": "up",
+   "asOf": "As of Dec 7, 2026",
+   "points": [
+    {
+     "date": "2026-12-01",
+     "price": 3.7
+    },
+    {
+     "date": "2026-12-02",
+     "price": 3.72
+    },
+    {
+     "date": "2026-12-03",
+     "price": 3.71
+    },
+    {
+     "date": "2026-12-04",
+     "price": 3.76
+    },
+    {
+     "date": "2026-12-05",
+     "price": 3.77
+    },
+    {
+     "date": "2026-12-06",
+     "price": 3.75
+    },
+    {
+     "date": "2026-12-07",
+     "price": 3.66
+    }
+   ],
+   "href": "/products/silicon-index/h200",
+   "caption": "H200 rental price trend, neo-cloud segment, 7-day view. Source: Silicon Data, updated Dec 7, 2026.",
+   "chartSrc": "https://portal.silicondata.com/gpu-index-chart?standalone=true&gpu=h200&mainTab=neo-cloud",
+   "_points_trimmed_to_last": 7
+  },
+  "b200-neo": {
+   "key": "b200-neo",
+   "group": "gpu",
+   "title": "B200(SDB200RT)",
+   "name": "B200 rental price trend",
+   "subtitle": "Daily readings of ticker SDB200RT \u2014 Silicon Data's benchmark for B200 GPU hourly rental prices.",
+   "blurbTitle": "Rental price trends of B200",
+   "unit": "USD / GPU-hour",
+   "value": "$$7.65",
+   "rawValue": "7.65",
+   "change": "12.3% (7D)",
+   "changePct": "12.3%",
+   "window": "7D",
+   "trend": "up",
+   "asOf": "As of Dec 7, 2026",
+   "points": [
+    {
+     "date": "2026-12-01",
+     "price": 7.48
+    },
+    {
+     "date": "2026-12-02",
+     "price": 7.49
+    },
+    {
+     "date": "2026-12-03",
+     "price": 7.68
+    },
+    {
+     "date": "2026-12-04",
+     "price": 7.64
+    },
+    {
+     "date": "2026-12-05",
+     "price": 7.64
+    },
+    {
+     "date": "2026-12-06",
+     "price": 7.65
+    },
+    {
+     "date": "2026-12-07",
+     "price": 7.65
+    }
+   ],
+   "href": "/products/silicon-index/b200",
+   "caption": "B200 rental price trend (SDB200RT), neo-cloud segment, 7-day view. Source: Silicon Data, updated Dec 7, 2026.",
+   "chartSrc": "https://portal.silicondata.com/gpu-index-chart?standalone=true&gpu=b200&mainTab=neo-cloud",
+   "_points_trimmed_to_last": 7
+  },
+  "a100-neo": {
+   "key": "a100-neo",
+   "group": "gpu",
+   "title": "A100(SDA100RT)",
+   "name": "A100 rental price trend",
+   "subtitle": "Daily readings of ticker SDA100RT \u2014 Silicon Data's benchmark for A100 GPU hourly rental prices.",
+   "blurbTitle": "Rental price trends of A100",
+   "unit": "USD / GPU-hour",
+   "value": "$$1.75",
+   "rawValue": "1.75",
+   "change": "10.1% (7D)",
+   "changePct": "10.1%",
+   "window": "7D",
+   "trend": "up",
+   "asOf": "As of Dec 7, 2026",
+   "points": [
+    {
+     "date": "2026-12-01",
+     "price": 1.74
+    },
+    {
+     "date": "2026-12-02",
+     "price": 1.75
+    },
+    {
+     "date": "2026-12-03",
+     "price": 1.75
+    },
+    {
+     "date": "2026-12-04",
+     "price": 1.75
+    },
+    {
+     "date": "2026-12-05",
+     "price": 1.75
+    },
+    {
+     "date": "2026-12-06",
+     "price": 1.75
+    },
+    {
+     "date": "2026-12-07",
+     "price": 1.75
+    }
+   ],
+   "href": "/products/silicon-index/a100",
+   "caption": "A100 rental price trend (SDA100RT), neo-cloud segment, 7-day view. Source: Silicon Data, updated Dec 7, 2026.",
+   "chartSrc": "https://portal.silicondata.com/gpu-index-chart?standalone=true&gpu=a100&mainTab=neo-cloud",
+   "_points_trimmed_to_last": 7
+  },
+  "a100-hs": {
+   "key": "a100-hs",
+   "group": "gpu",
+   "title": "A100-hyperscaler",
+   "name": "A100 hyperscaler rental price trend",
+   "subtitle": "Daily readings of the A100 hyperscaler segment \u2014 Silicon Data's benchmark for A100 GPU hourly rental prices.",
+   "blurbTitle": "Rental price trends of A100",
+   "unit": "USD / GPU-hour",
+   "value": "$$3.93",
+   "rawValue": "3.93",
+   "change": "0.3% (7D)",
+   "changePct": "0.3%",
+   "window": "7D",
+   "trend": "up",
+   "asOf": "As of Dec 7, 2026",
+   "points": [
+    {
+     "date": "2026-12-01",
+     "price": 3.92
+    },
+    {
+     "date": "2026-12-02",
+     "price": 3.92
+    },
+    {
+     "date": "2026-12-03",
+     "price": 3.92
+    },
+    {
+     "date": "2026-12-04",
+     "price": 3.92
+    },
+    {
+     "date": "2026-12-05",
+     "price": 3.92
+    },
+    {
+     "date": "2026-12-06",
+     "price": 3.92
+    },
+    {
+     "date": "2026-12-07",
+     "price": 3.93
+    }
+   ],
+   "href": "/products/silicon-index/a100?segment=hyperscaler",
+   "caption": "A100 hyperscaler rental price trend, hyperscaler segment, 7-day view. Source: Silicon Data, updated Dec 7, 2026.",
+   "chartSrc": "https://portal.silicondata.com/gpu-index-chart?standalone=true&gpu=a100&mainTab=hyperscaler",
+   "_points_trimmed_to_last": 7
+  }
+ },
+ "forward_curves": {
+  "h100": {
+   "caption": "H100 monthly term and implied forward rates in USD per GPU-hour",
+   "updated": "Dec 7, 2026",
+   "segment_note": "Neocloud only \u00b7 0\u20136 months",
+   "rows": [
+    {
+     "term_months": 0,
+     "term_rate_usd_per_gpu_hour": 3.18,
+     "implied_forward_rate_usd_per_gpu_hour": 3.18
+    },
+    {
+     "term_months": 1,
+     "term_rate_usd_per_gpu_hour": 3.08,
+     "implied_forward_rate_usd_per_gpu_hour": 3.16
+    },
+    {
+     "term_months": 2,
+     "term_rate_usd_per_gpu_hour": 3.18,
+     "implied_forward_rate_usd_per_gpu_hour": 3.36
+    },
+    {
+     "term_months": 3,
+     "term_rate_usd_per_gpu_hour": 3.23,
+     "implied_forward_rate_usd_per_gpu_hour": 3.23
+    },
+    {
+     "term_months": 4,
+     "term_rate_usd_per_gpu_hour": 3.22,
+     "implied_forward_rate_usd_per_gpu_hour": 3.18
+    },
+    {
+     "term_months": 5,
+     "term_rate_usd_per_gpu_hour": 3.21,
+     "implied_forward_rate_usd_per_gpu_hour": 3.1
+    },
+    {
+     "term_months": 6,
+     "term_rate_usd_per_gpu_hour": 3.18,
+     "implied_forward_rate_usd_per_gpu_hour": 2.99
+    }
+   ]
+  },
+  "a100": {
+   "caption": "A100 monthly term and implied forward rates in USD per GPU-hour",
+   "updated": "Dec 7, 2026",
+   "segment_note": "Neocloud only \u00b7 0\u20136 months",
+   "rows": [
+    {
+     "term_months": 0,
+     "term_rate_usd_per_gpu_hour": 1.75,
+     "implied_forward_rate_usd_per_gpu_hour": 1.75
+    },
+    {
+     "term_months": 1,
+     "term_rate_usd_per_gpu_hour": 1.69,
+     "implied_forward_rate_usd_per_gpu_hour": 1.75
+    },
+    {
+     "term_months": 2,
+     "term_rate_usd_per_gpu_hour": 1.76,
+     "implied_forward_rate_usd_per_gpu_hour": 1.89
+    },
+    {
+     "term_months": 3,
+     "term_rate_usd_per_gpu_hour": 1.8,
+     "implied_forward_rate_usd_per_gpu_hour": 1.83
+    },
+    {
+     "term_months": 4,
+     "term_rate_usd_per_gpu_hour": 1.8,
+     "implied_forward_rate_usd_per_gpu_hour": 1.81
+    },
+    {
+     "term_months": 5,
+     "term_rate_usd_per_gpu_hour": 1.8,
+     "implied_forward_rate_usd_per_gpu_hour": 1.77
+    },
+    {
+     "term_months": 6,
+     "term_rate_usd_per_gpu_hour": 1.79,
+     "implied_forward_rate_usd_per_gpu_hour": 1.72
+    }
+   ]
+  },
+  "b200": {
+   "caption": "B200 monthly term and implied forward rates in USD per GPU-hour",
+   "updated": "Dec 7, 2026",
+   "segment_note": "Neocloud only \u00b7 0\u20136 months",
+   "rows": [
+    {
+     "term_months": 0,
+     "term_rate_usd_per_gpu_hour": 7.65,
+     "implied_forward_rate_usd_per_gpu_hour": 7.65
+    },
+    {
+     "term_months": 1,
+     "term_rate_usd_per_gpu_hour": 7.33,
+     "implied_forward_rate_usd_per_gpu_hour": 7.48
+    },
+    {
+     "term_months": 2,
+     "term_rate_usd_per_gpu_hour": 7.53,
+     "implied_forward_rate_usd_per_gpu_hour": 7.89
+    },
+    {
+     "term_months": 3,
+     "term_rate_usd_per_gpu_hour": 7.63,
+     "implied_forward_rate_usd_per_gpu_hour": 7.66
+    },
+    {
+     "term_months": 4,
+     "term_rate_usd_per_gpu_hour": 7.62,
+     "implied_forward_rate_usd_per_gpu_hour": 7.55
+    },
+    {
+     "term_months": 5,
+     "term_rate_usd_per_gpu_hour": 7.6,
+     "implied_forward_rate_usd_per_gpu_hour": 7.43
+    },
+    {
+     "term_months": 6,
+     "term_rate_usd_per_gpu_hour": 7.56,
+     "implied_forward_rate_usd_per_gpu_hour": 7.32
+    }
+   ]
+  }
+ }
+}

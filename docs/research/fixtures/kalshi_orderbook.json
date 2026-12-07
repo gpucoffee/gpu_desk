@@ -1,0 +1,60 @@
+{
+ "_fixture_meta": {
+  "request": "GET https://api.elections.kalshi.com/trade-api/v2/markets/KXBOARDNVDA-01JAN27-TCOX/orderbook?depth=10",
+  "note": "Only bids returned for both sides: yes_dollars and no_dollars are [price, qty] arrays sorted ascending; best yes ask = 1 - best no bid"
+ },
+ "orderbook_fp": {
+  "no_dollars": [
+   [
+    "0.0100",
+    "30000.00"
+   ],
+   [
+    "0.0300",
+    "1000.00"
+   ],
+   [
+    "0.0600",
+    "33.00"
+   ],
+   [
+    "0.0800",
+    "73.00"
+   ],
+   [
+    "0.0900",
+    "20.00"
+   ],
+   [
+    "0.7500",
+    "101.00"
+   ],
+   [
+    "0.8000",
+    "183.00"
+   ],
+   [
+    "0.8100",
+    "5.00"
+   ]
+  ],
+  "yes_dollars": [
+   [
+    "0.1000",
+    "99.00"
+   ],
+   [
+    "0.1100",
+    "20.00"
+   ],
+   [
+    "0.1200",
+    "50.00"
+   ],
+   [
+    "0.1300",
+    "5.00"
+   ]
+  ]
+ }
+}

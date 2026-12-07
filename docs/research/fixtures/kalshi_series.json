@@ -1,0 +1,324 @@
+{
+ "_fixture_meta": {
+  "request": "GET https://api.elections.kalshi.com/trade-api/v2/series?tags=Compute",
+  "fetched": "2026-12-07",
+  "note": "trimmed to 10 of 47 series"
+ },
+ "series": [
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/INDEXVALUE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-11-05T15:04:23.594583Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://data.ornn.com/preview"
+    }
+   ],
+   "tags": [
+    "Compute",
+    "Industries",
+    "AI",
+    "NVIDIA"
+   ],
+   "ticker": "KXH100WS",
+   "title": "H100 Weekly"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/INDEXVALUE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-11-13T01:31:09.603909Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://dashboard.ornnai.com/compute"
+    }
+   ],
+   "tags": [
+    "Compute",
+    "Industries",
+    "AI",
+    "Tech",
+    "NVIDIA"
+   ],
+   "ticker": "KXRTX5090MS",
+   "title": "RTX 5090 Monthly"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/INDEXVALUE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-11-13T00:53:01.987693Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://dashboard.ornnai.com/compute"
+    }
+   ],
+   "tags": [
+    "Compute",
+    "Industries",
+    "AI",
+    "Tech",
+    "NVIDIA"
+   ],
+   "ticker": "KXA100MS",
+   "title": "A100 Monthly"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/INDEXVALUE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-11-25T04:04:46.533707Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://dashboard.ornnai.com/compute"
+    }
+   ],
+   "tags": [
+    "Compute",
+    "Industries",
+    "AI",
+    "Tech",
+    "NVIDIA"
+   ],
+   "ticker": "KXB200MS",
+   "title": "B200 Monthly"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Science and Technology"
+   ],
+   "category": "Science and Technology",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/GPUMON.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GPUMON.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "annual",
+   "last_updated_ts": "2026-11-05T15:04:23.594583Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://dashboard.ornnai.com/compute"
+    }
+   ],
+   "tags": [
+    "AI",
+    "Compute",
+    "Tech",
+    "NVIDIA"
+   ],
+   "ticker": "KXH100MAX",
+   "title": "H100 Yearly Directional Price"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/INDEXVALUE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-11-13T01:26:02.884552Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://dashboard.ornnai.com/compute"
+    }
+   ],
+   "tags": [
+    "Compute",
+    "Industries",
+    "AI",
+    "Tech",
+    "NVIDIA"
+   ],
+   "ticker": "KXH200MS",
+   "title": "H200 Monthly"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/INDEXVALUE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-11-13T01:17:16.609782Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://dashboard.ornnai.com/compute"
+    }
+   ],
+   "tags": [
+    "Compute",
+    "Industries",
+    "AI",
+    "Tech",
+    "NVIDIA"
+   ],
+   "ticker": "KXH100MS",
+   "title": "H100 Monthly"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/INDEXVALUE.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "monthly",
+   "last_updated_ts": "2026-11-13T00:51:59.037271Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://dashboard.ornnai.com/compute"
+    }
+   ],
+   "tags": [
+    "Compute",
+    "Industries",
+    "AI",
+    "Tech"
+   ],
+   "ticker": "KXDDR5MS",
+   "title": "Monthly DDR5 16Gb (2Gx8) 4800/5600"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Financials"
+   ],
+   "category": "Financials",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/TOKENS.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/TOKENS.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic",
+   "frequency": "one_off",
+   "last_updated_ts": "2026-11-25T16:07:47.806341Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn Dashboard - Tokens",
+     "url": "https://dashboard.ornnai.com/tokens"
+    }
+   ],
+   "tags": [
+    "Compute",
+    "Industries",
+    "AI",
+    "Tokens"
+   ],
+   "ticker": "KXANTHTOKENM",
+   "title": "Anthropic Token Price"
+  },
+  {
+   "additional_prohibitions": [
+    "Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.",
+    "Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."
+   ],
+   "categories": [
+    "Science and Technology"
+   ],
+   "category": "Science and Technology",
+   "contract_terms_url": "https://assets.kalshi.com/contract_terms/GPUMON.pdf",
+   "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GPUMON.pdf",
+   "exchange_index": 0,
+   "fee_multiplier": 1,
+   "fee_type": "quadratic_with_maker_fees",
+   "frequency": "annual",
+   "last_updated_ts": "2026-11-20T03:47:07.690222Z",
+   "settlement_sources": [
+    {
+     "name": "Ornn",
+     "url": "https://dashboard.ornnai.com/compute"
+    }
+   ],
+   "tags": [
+    "AI",
+    "Compute",
+    "Tech",
+    "NVIDIA"
+   ],
+   "ticker": "KXH200MAX",
+   "title": "H200 Yearly Directional Price"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+name: collect-and-deploy
+
+# Hourly: collect → persist data/ on the `data` branch (one force-pushed orphan commit, so git history
+# never grows) → deploy web/ + data/ to GitHub Pages from the built artifact. `main` gets no data commits.
+
+on:
+  schedule:
+    - cron: '17 * * * *'      # hourly at :17 (off the top of the hour; GitHub may start it 15–60 min late)
+  workflow_dispatch: {}        # "Run workflow" button / `gh workflow run collect-and-deploy.yml`
+  push:
+    branches: [main]
+
+permissions:
+  contents: write              # force-push the `data` branch
+  pages: write                 # deploy to GitHub Pages
+  id-token: write              # OIDC for deploy-pages
+
+concurrency:
+  group: collect-and-deploy
+  cancel-in-progress: false    # never cancel a run that may be pushing data
+
+env:
+  DATA_BRANCH: data
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22    # needs >= 22.18 (native TypeScript); setup-node resolves the latest 22.x
+
+      - name: Check modules
+        run: npm run check
+
+      - name: Unit tests            # e2e (Playwright) tests are local-only; see README
+        run: npm test
+
+      - name: Restore data from the data branch
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin "$DATA_BRANCH" >/dev/null 2>&1; then
+            git fetch --depth=1 origin "$DATA_BRANCH"
+            git archive --format=tar FETCH_HEAD | tar -x -C data
+            ls -la data
+          else
+            echo "no $DATA_BRANCH branch yet: starting with empty history"
+          fi
+
+      - name: Collect
+        id: collect
+        continue-on-error: true   # partial failures still publish whatever was collected
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          SFCOMPUTE_TOKEN: ${{ secrets.SFCOMPUTE_TOKEN }}
+          LAMBDA_API_KEY: ${{ secrets.LAMBDA_API_KEY }}
+          PRIME_INTELLECT_API_KEY: ${{ secrets.PRIME_INTELLECT_API_KEY }}
+          SILICONDATA_SCRAPE: ${{ vars.SILICONDATA_SCRAPE }}
+        run: npm run collect
+
+      - name: Validate data
+        if: hashFiles('data/latest.json') != ''
+        run: npm run validate
+
+      - name: Persist data (single orphan commit, force-pushed)
+        if: hashFiles('data/latest.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tmp="$(mktemp -d)"
+          # only the current files; quarantined *.corrupt-*.json backups are kept too so nothing is lost silently
+          cp data/*.json "$tmp"/
+          cd "$tmp"
+          git init -q -b "$DATA_BRANCH"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ) (run ${GITHUB_RUN_ID})"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${DATA_BRANCH}"
+          du -h ./*.json
+
+      - name: Assemble site
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp -R web/. _site/
+          rm -rf _site/sample
+          if ls data/*.json >/dev/null 2>&1; then cp data/latest.json data/history.json _site/data/ 2>/dev/null || true; fi
+          if [ -f data/history-daily.json ]; then cp data/history-daily.json _site/data/; fi
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Fail if collection failed completely
+        if: steps.collect.outcome == 'failure' && hashFiles('data/latest.json') == ''
+        run: exit 1

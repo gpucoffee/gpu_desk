@@ -1,0 +1,22 @@
+{
+  "_note": "Lambda Cloud API requires an API key (free to create with a Lambda account). Live unauthenticated call on 2026-12-07 returned HTTP 401. 'expected_shape_unverified' is the documented shape of GET /api/v1/instance-types from prior knowledge of Lambda's public API docs; it was NOT verified live (docs host lambda.com is blocked from this environment). Values are illustrative.",
+  "live_unauthenticated_response": {
+    "request": "GET https://cloud.lambda.ai/api/v1/instance-types (also https://cloud.lambdalabs.com/api/v1/instance-types)",
+    "http_status": 401,
+    "body": {"error": {"code": "global/invalid-api-key", "message": "No API key was provided.", "suggestion": "Make sure to pass an API key in the AUTHORIZATION header when making requests."}}
+  },
+  "expected_shape_unverified": {
+    "data": {
+      "gpu_8x_h100_sxm5": {
+        "instance_type": {
+          "name": "gpu_8x_h100_sxm5",
+          "description": "8x H100 (80 GB SXM5)",
+          "gpu_description": "H100 (80 GB SXM5)",
+          "price_cents_per_hour": null,
+          "specs": {"vcpus": 208, "memory_gib": 1800, "storage_gib": 24780, "gpus": 8}
+        },
+        "regions_with_capacity_available": [{"name": "us-east-1", "description": "Virginia, USA"}]
+      }
+    }
+  }
+}

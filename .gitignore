@@ -1,0 +1,16 @@
+node_modules/
+_site/
+.env
+.env.*
+!.env.example
+*.tmp
+.DS_Store
+coverage/
+*.log
+# Collected data lives on the `data` branch (CI) or is generated locally by `npm run collect`.
+data/*.json
+e2e/screenshots/
+
+# Local export packages
+*.bundle
+*.zip

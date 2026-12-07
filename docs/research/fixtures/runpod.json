@@ -1,0 +1,133 @@
+{
+ "data": {
+  "gpuTypes": [
+   {
+    "id": "NVIDIA A100-SXM4-80GB",
+    "displayName": "A100 SXM",
+    "memoryInGb": 80,
+    "securePrice": 2.19,
+    "communityPrice": 1.39,
+    "secureSpotPrice": null,
+    "communitySpotPrice": null,
+    "oneWeekPrice": null,
+    "oneMonthPrice": null,
+    "threeMonthPrice": 2.19,
+    "sixMonthPrice": 2.19,
+    "lowestPrice": {
+     "minimumBidPrice": null,
+     "uninterruptablePrice": 1.39,
+     "stockStatus": "Low"
+    }
+   },
+   {
+    "id": "NVIDIA B200",
+    "displayName": "B200",
+    "memoryInGb": 180,
+    "securePrice": 8.99,
+    "communityPrice": 5.98,
+    "secureSpotPrice": null,
+    "communitySpotPrice": null,
+    "oneWeekPrice": null,
+    "oneMonthPrice": null,
+    "threeMonthPrice": 8.99,
+    "sixMonthPrice": 8.99,
+    "lowestPrice": {
+     "minimumBidPrice": null,
+     "uninterruptablePrice": 5.98,
+     "stockStatus": "Low"
+    }
+   },
+   {
+    "id": "NVIDIA H100 80GB HBM3",
+    "displayName": "H100 SXM",
+    "memoryInGb": 80,
+    "securePrice": 4.39,
+    "communityPrice": 2.69,
+    "secureSpotPrice": null,
+    "communitySpotPrice": null,
+    "oneWeekPrice": null,
+    "oneMonthPrice": null,
+    "threeMonthPrice": 4.39,
+    "sixMonthPrice": 4.39,
+    "lowestPrice": {
+     "minimumBidPrice": null,
+     "uninterruptablePrice": 2.69,
+     "stockStatus": "High"
+    }
+   },
+   {
+    "id": "NVIDIA H100 NVL",
+    "displayName": "H100 NVL",
+    "memoryInGb": 94,
+    "securePrice": 3.19,
+    "communityPrice": 2.59,
+    "secureSpotPrice": null,
+    "communitySpotPrice": null,
+    "oneWeekPrice": null,
+    "oneMonthPrice": null,
+    "threeMonthPrice": 3.19,
+    "sixMonthPrice": 3.19,
+    "lowestPrice": {
+     "minimumBidPrice": null,
+     "uninterruptablePrice": 2.59,
+     "stockStatus": "Low"
+    }
+   },
+   {
+    "id": "NVIDIA H100 PCIe",
+    "displayName": "H100 PCIe",
+    "memoryInGb": 80,
+    "securePrice": 2.89,
+    "communityPrice": 1.99,
+    "secureSpotPrice": null,
+    "communitySpotPrice": null,
+    "oneWeekPrice": null,
+    "oneMonthPrice": null,
+    "threeMonthPrice": 2.89,
+    "sixMonthPrice": 2.89,
+    "lowestPrice": {
+     "minimumBidPrice": null,
+     "uninterruptablePrice": 1.99,
+     "stockStatus": "Low"
+    }
+   },
+   {
+    "id": "NVIDIA H200",
+    "displayName": "H200 SXM",
+    "memoryInGb": 141,
+    "securePrice": 5.29,
+    "communityPrice": 3.59,
+    "secureSpotPrice": null,
+    "communitySpotPrice": null,
+    "oneWeekPrice": null,
+    "oneMonthPrice": null,
+    "threeMonthPrice": 5.29,
+    "sixMonthPrice": 5.29,
+    "lowestPrice": {
+     "minimumBidPrice": null,
+     "uninterruptablePrice": 3.59,
+     "stockStatus": "High"
+    }
+   },
+   {
+    "id": "NVIDIA H200 NVL",
+    "displayName": "H200 NVL",
+    "memoryInGb": 143,
+    "securePrice": 3.79,
+    "communityPrice": 0.5,
+    "secureSpotPrice": null,
+    "communitySpotPrice": null,
+    "oneWeekPrice": null,
+    "oneMonthPrice": null,
+    "threeMonthPrice": 3.79,
+    "sixMonthPrice": 3.79,
+    "lowestPrice": {
+     "minimumBidPrice": null,
+     "uninterruptablePrice": null,
+     "stockStatus": null
+    }
+   }
+  ]
+ },
+ "_note": "POST https://api.runpod.io/graphql (no api_key) fetched 2026-12-07, trimmed to H100/H200/B200/A100 rows"
+}

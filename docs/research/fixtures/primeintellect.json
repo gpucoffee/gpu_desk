@@ -1,0 +1,24 @@
+{
+  "_note": "Prime Intellect availability API requires an API key with 'Availability -> Read' permission. Live unauthenticated calls on 2026-12-07 returned HTTP 403. 'docs_example_gpus' is COPIED from https://docs.primeintellect.ai/api-reference/check-gpu-availability.md (illustrative, not live). The OpenAPI spec at https://api.primeintellect.ai/openapi.json is public (fetched OK) and lists Bearer auth on all /api/v1/availability/* routes.",
+  "live_unauthenticated_response": {
+    "request": "GET https://api.primeintellect.ai/api/v1/availability/gpus?gpu_type=H100_80GB&gpu_count=1",
+    "http_status": 403,
+    "body": {"detail": "Not authenticated"}
+  },
+  "docs_example_gpus": {
+    "items": [
+      {
+        "cloudId": "NVIDIA H100 PCIe", "gpuType": "H100_80GB", "socket": "PCIe", "provider": "runpod",
+        "region": "united_states", "dataCenter": "US-KS-2", "country": "US", "gpuCount": 1, "gpuMemory": 80,
+        "stockStatus": "Low", "security": "secure_cloud",
+        "prices": {"onDemand": 2.69, "isVariable": false, "currency": "USD"},
+        "isSpot": null, "prepaidTime": null
+      }
+    ],
+    "totalCount": 247
+  },
+  "docs_schema_gpu_summary": {
+    "path": "GET /api/v1/availability/gpu-summary",
+    "shape": "{ <gpuType>: { <instanceCount>: { cheapest: { onDemand: number|null, communityPrice: number|null, spotPrice: number|null } } } }"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "gpu-forward-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GPU rental price dashboard: spot/on-demand/interruptible marketplace prices, forward curve and prediction-market signals. Zero runtime dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "collect": "NODE_USE_ENV_PROXY=1 node --disable-warning=UNDICI-EHPA collector/run.ts",
+    "collect:dry": "NODE_USE_ENV_PROXY=1 node --disable-warning=UNDICI-EHPA collector/run.ts --dry-run",
+    "start": "NODE_USE_ENV_PROXY=1 node --disable-warning=UNDICI-EHPA server/server.ts",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "check": "node scripts/check.ts",
+    "validate": "node scripts/validate-data.ts",
+    "test:e2e": "node e2e/ui-smoke.mjs && node e2e/ui-smoke.mjs --server",
+    "sample": "node scripts/make-sample.ts"
+  }
+}

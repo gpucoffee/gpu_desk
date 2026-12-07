@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="GPU rental prices, market-implied forward curves and prediction-market signals, refreshed hourly.">
+  <title>GPU Forward Desk</title>
+  <meta name="claude:search" content="Dark dashboard of GPU rental prices: on-demand and interruptible marketplace medians, a forward curve implied from prediction-market price ladders through 2028, prediction-market cards and a source health table. Like a trading desk price monitor for H100, H200, B200 and B300 compute.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Sets data-theme before first paint (external file: CSP allows no inline script). -->
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="18" height="18" rx="4" class="brand-box"/>
+          <path d="M4.5 13.5 8 9.5l3 2.5 4.5-6" class="brand-line"/>
+        </svg>
+        <h1>GPU Forward Desk</h1>
+      </div>
+      <div class="header-status">
+        <span id="updated" class="updated">Not updated yet</span>
+        <button id="fresh-badge" type="button" class="badge-fresh tone-neutral" aria-label="Data freshness: No data">
+          <span class="badge-icon" aria-hidden="true">–</span><span>No data</span>
+        </button>
+        <span id="refresh-progress" class="refresh-progress" hidden></span>
+        <span id="hosted-note" class="hosted-note" hidden>Hosted mode — data updates hourly</span>
+      </div>
+      <div class="header-actions">
+        <span id="next-auto" class="next-auto"></span>
+        <button id="refresh-btn" type="button" class="btn btn-secondary refresh-btn" title="Refresh (R)" aria-label="Refresh data" aria-disabled="false">
+          <span class="refresh-icon" aria-hidden="true">↻</span>
+          <span id="refresh-label" class="refresh-label">Refresh</span>
+        </button>
+        <button id="theme-btn" type="button" class="btn icon-btn theme-btn" aria-pressed="false" aria-label="Switch to light theme">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="sample-note" class="sample-note" hidden>Sample data (development mode)</p>
+    <div id="banners" class="banners" role="status"></div>
+
+    <section id="fatal" class="card fatal" hidden aria-labelledby="fatal-title">
+      <h2 id="fatal-title">Couldn't load prices</h2>
+      <p>The data file didn't load. Check your connection or try again in a minute.</p>
+      <p class="fatal-detail muted"></p>
+      <button id="fatal-retry" type="button" class="btn btn-primary">Try again</button>
+    </section>
+
+    <div id="dashboard" class="dashboard"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-meta" class="tabular"></p>
+    <p>Prices are listed asks from public marketplaces, not executed trades. Forward prices are implied from Polymarket ladders settled on the Ornn compute price index; Kalshi's thinner ladders are shown separately on request. Settlement dates are in UTC. Prediction-market odds are not financial advice.</p>
+  </footer>
+
+  <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-alert" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
+  <div id="toasts" class="toasts"></div>
+</body>
+</html>
