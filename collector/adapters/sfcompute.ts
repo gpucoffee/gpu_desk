@@ -18,26 +18,34 @@ function fmtDate(unix: number): string {
   return new Date(unix * 1000).toISOString().slice(0, 10);
 }
 
-/** Pure: `/orderbook/windows` response → term GpuPrices (ask side, else mid/bid) + term_quote curve points. */
-export function parseSfWindows(body: any, gpu_model: string, now: Date, gpusPerNode = GPUS_PER_NODE): { prices: GpuPrice[]; curve: CurvePoint[] } {
+/** Windows shorter than this are too short to be a meaningful forward/term price for the curve. */
+export const MIN_CURVE_BLOCK_HOURS = 24;
+
+/**
+ * Pure: `/orderbook/windows` response → term GpuPrices + weekly term_quote curve points.
+ * - Prices are ASKS only (what a buyer would pay). Bid-only windows are counted, not priced.
+ * - Curve: per delivery week (by window start), the cheapest ask among blocks >= 24 h,
+ *   so 1-hour blocks never mix with multi-day contracts.
+ */
+export function parseSfWindows(body: any, gpu_model: string, now: Date, gpusPerNode = GPUS_PER_NODE): { prices: GpuPrice[]; curve: CurvePoint[]; bidOnly: number } {
   const rows: any[] = Array.isArray(body?.data) ? body.data : [];
   const prices: GpuPrice[] = [];
-  const byStart = new Map<string, { price: number; w: any }>();
+  const byWeek = new Map<number, { price: number; start: number; hours: number }>();
+  let bidOnly = 0;
   for (const w of rows) {
     const start = num(w?.start_at);
     const end = num(w?.end_at);
     const ask = num(w?.best_ask?.dollars_per_node_hour);
-    const bid = num(w?.best_bid?.dollars_per_node_hour);
-    const nodePrice = ask ?? bid;
-    if (start === undefined || end === undefined || nodePrice === undefined || nodePrice <= 0) continue;
-    const perGpu = round(nodePrice / gpusPerNode, 4);
-    const seg = (w?.best_ask ?? w?.best_bid)?.allocation_schedule_delta?.find((s: any) => num(s?.node_count));
+    if (start === undefined || end === undefined) continue;
+    if (ask === undefined || ask <= 0) { bidOnly++; continue; }
+    const perGpu = round(ask / gpusPerNode, 4);
+    const seg = w?.best_ask?.allocation_schedule_delta?.find((x: any) => num(x?.node_count));
     const nodes = num(seg?.node_count) ?? 1;
     const hours = num(w?.duration_hours) ?? (end - start) / 3600;
     prices.push({
       provider: 'sfcompute',
       gpu_model,
-      gpu_variant: String(w.instance_sku ?? gpu_model),
+      gpu_variant: `${gpu_model} node (8 GPU)`,
       gpu_count: Math.max(1, nodes * gpusPerNode),
       price_per_gpu_hour: perGpu,
       contract: 'term',
@@ -45,23 +53,29 @@ export function parseSfWindows(body: any, gpu_model: string, now: Date, gpusPerN
       start: new Date(start * 1000).toISOString(),
       url: 'https://sfcompute.com/',
     });
-    const key = fmtDate(start);
-    const prev = byStart.get(key);
-    if (!prev || perGpu < prev.price) byStart.set(key, { price: perGpu, w });
+    if (hours < MIN_CURVE_BLOCK_HOURS) continue;
+    const week = Math.max(0, Math.floor((start * 1000 - now.getTime()) / (7 * 86400_000)));
+    const prev = byWeek.get(week);
+    if (!prev || perGpu < prev.price) byWeek.set(week, { price: perGpu, start, hours });
   }
-  const curve: CurvePoint[] = [...byStart.entries()].map(([date, { price }]) => ({
-    gpu_model,
-    tenor: date,
-    expiry: date,
-    days_out: daysOut(date, now),
-    price,
-    kind: 'term_quote' as const,
-    source: 'sfcompute order book (best ask)',
-    venue: 'sfcompute' as const,
-    confidence: 'medium' as const,
-  }));
-  curve.sort((a, b) => a.days_out - b.days_out);
-  return { prices, curve: curve.slice(0, 30) };
+  const curve: CurvePoint[] = [...byWeek.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([, v]) => {
+      const date = fmtDate(v.start);
+      const label = new Date(v.start * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      return {
+        gpu_model,
+        tenor: `${label} (${Math.round(v.hours / 24)}d block)`,
+        expiry: date,
+        days_out: daysOut(date, now),
+        price: v.price,
+        kind: 'term_quote' as const,
+        source: 'sfcompute order book (best ask, ≥1-day blocks)',
+        venue: 'sfcompute' as const,
+        confidence: 'medium' as const,
+      };
+    });
+  return { prices, curve, bidOnly };
 }
 
 export const sfcomputeAdapter: Adapter = {
@@ -72,16 +86,27 @@ export const sfcomputeAdapter: Adapter = {
   async fetch(ctx: FetchContext) {
     const headers = { authorization: `Bearer ${ctx.env.SFCOMPUTE_TOKEN}` };
     const nowS = Math.floor(ctx.now.getTime() / 60_000) * 60;
-    const endS = nowS + 365 * 86400;
+    // The API caps each range at 30 days; the purchase window is ~2 months, so query two ranges.
+    const RANGE_S = 30 * 86400;
+    const ranges = [[nowS, nowS + RANGE_S], [nowS + RANGE_S, nowS + 2 * RANGE_S]];
     const prices: GpuPrice[] = [];
     const curve: CurvePoint[] = [];
     const notes: string[] = [];
     for (const a of SF_ACCELERATORS) {
       try {
-        const body = await ctx.fetchJson(`${API}/windows?requirements=${encodeURIComponent(`accelerator:${a.accel}`)}&range_start_at=${nowS}&range_end_at=${endS}`, { headers });
-        const r = parseSfWindows(body, a.gpu_model, ctx.now);
+        const rows: any[] = [];
+        for (const [from, to] of ranges) {
+          const body = await ctx.fetchJson(`${API}/windows?requirements=${encodeURIComponent(`accelerator:${a.accel}`)}&range_start_at=${from}&range_end_at=${to}`, { headers });
+          if (Array.isArray(body?.data)) rows.push(...body.data);
+          await sleep(Number(ctx.env.SFCOMPUTE_DELAY_MS ?? 300), ctx.signal);
+        }
+        // a window overlapping both ranges can appear twice
+        const seen = new Set<string>();
+        const unique = rows.filter((w) => { const k = `${w?.instance_sku}|${w?.start_at}|${w?.end_at}`; if (seen.has(k)) return false; seen.add(k); return true; });
+        const r = parseSfWindows({ data: unique }, a.gpu_model, ctx.now);
         prices.push(...r.prices);
         curve.push(...r.curve);
+        if (r.bidOnly) notes.push(`${a.accel}: ${r.bidOnly} bid-only windows (no ask) not priced`);
       } catch (err) {
         if (ctx.signal?.aborted) throw err;
         notes.push(`${a.accel}: ${(err as Error).message}`);

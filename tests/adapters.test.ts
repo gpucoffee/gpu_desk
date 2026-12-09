@@ -327,3 +327,26 @@ test('registry: unique ids, required shape', () => {
     assert.ok(a.kind === 'marketplace' || a.kind === 'prediction');
   }
 });
+
+test('sfcompute: asks only, short blocks kept off the curve, weekly buckets', () => {
+  const now = new Date('2026-12-09T00:00:00Z');
+  const t = (d: number, h = 0) => Math.floor(now.getTime() / 1000) + d * 86400 + h * 3600;
+  const win = (start: number, hours: number, ask?: number, bid?: number) => ({
+    instance_sku: 'sku', start_at: start, end_at: start + hours * 3600, duration_hours: hours,
+    best_ask: ask === undefined ? null : { dollars_per_node_hour: ask, allocation_schedule_delta: [{ node_count: 1 }] },
+    best_bid: bid === undefined ? null : { dollars_per_node_hour: bid },
+  });
+  const body = { data: [
+    win(t(1), 1, 8),          // 1-hour block at $1/GPU-hr: priced, but NOT on the curve
+    win(t(1), 72, 20),        // 3-day block, week 0: $2.50
+    win(t(2), 48, 22),        // week 0, pricier: ignored for curve
+    win(t(3), 24, undefined, 9), // bid-only: not priced at all
+    win(t(9), 168, 18),       // week 1: $2.25
+  ] };
+  const { prices, curve, bidOnly } = parseSfWindows(body, 'H100', now);
+  assert.equal(bidOnly, 1);
+  assert.equal(prices.length, 4);
+  assert.ok(prices.every((p) => p.price_per_gpu_hour >= 1));
+  assert.deepEqual(curve.map((c) => c.price), [2.5, 2.25]);
+  assert.match(curve[0].tenor, /3d block/);
+});
